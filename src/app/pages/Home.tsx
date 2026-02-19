@@ -4,6 +4,27 @@ import { Cloud, CloudRain, Calendar, DollarSign, BarChart3, User, Bell } from "l
 export function Home() {
   const navigate = useNavigate();
 
+  const handlePress = async () => {
+    try {
+      const response = await fetch("http://192.168.1.17:8000/test-connection", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          message: "Request from my phone!",
+        }),
+      });
+
+      const data = await response.json();
+      console.log("Success:", data);
+      alert("Connected to Python!");
+    } catch (error) {
+      console.error("Connection Error:", error);
+      alert("Fail: Check if Python is running on 0.0.0.0");
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#7ad05a] relative overflow-hidden">
       {/* Background Image */}
@@ -130,6 +151,13 @@ export function Home() {
             <p className="text-[15px] font-extrabold text-black/80 font-['Inter']">Insights</p>
           </button>
         </div>
+
+        <button
+          onClick={handlePress}
+          className="w-full mb-6 bg-emerald-700/80 hover:bg-emerald-800 text-white py-3 rounded-[16px] font-bold border border-white/20"
+        >
+          Test Backend Connection
+        </button>
 
         {/* Recent Projects */}
         <div>
